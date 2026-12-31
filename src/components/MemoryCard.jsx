@@ -2,7 +2,6 @@
 import {
   ArrowUpRight,
   Clock3,
-  Instagram,
 } from "lucide-react";
 
 function MemoryCard({ item }) {
