@@ -1,6 +1,5 @@
-
 import { useEffect, useState } from "react";
-import "./RelationshipCounter.css";
+
 
 // Relationship starting date: December 31, 2025 at 01:00 WIB
 const RELATIONSHIP_START = new Date(2025, 11, 31, 1, 0, 0);
