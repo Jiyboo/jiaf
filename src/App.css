@@ -2219,3 +2219,123 @@ button {
     transition: none;
   }
 }
+
+/* ========================================
+   ANNIVERSARY COLLECTION
+======================================== */
+
+.card-anniversary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+  width: 100%;
+}
+
+.card-anniversary-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.card-anniversary-link:not(.unavailable):hover {
+  background: rgba(255, 255, 255, 0.23);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateX(4px);
+}
+
+.anniversary-year {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.anniversary-year strong {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.anniversary-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+.anniversary-info strong {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.anniversary-info small {
+  font-size: 10px;
+  opacity: 0.75;
+  line-height: 1.4;
+}
+
+.anniversary-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.card-anniversary-link:hover .anniversary-action {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+.card-anniversary-link.unavailable {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.card-anniversary-link.unavailable .anniversary-action {
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card-anniversary-list {
+    gap: 7px;
+    margin-top: 14px;
+  }
+
+  .card-anniversary-link {
+    padding: 9px 10px;
+    gap: 9px;
+  }
+
+  .anniversary-year {
+    width: 34px;
+    height: 34px;
+  }
+}
