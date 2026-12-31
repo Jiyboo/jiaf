@@ -2339,3 +2339,327 @@ button {
     height: 34px;
   }
 }
+
+/* =========================================
+   MEMORY CARD — UNIFIED LAYOUT
+========================================= */
+
+.memory-grid {
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+
+.memory-card {
+  min-width: 0;
+  min-height: 390px;
+  height: 100%;
+  padding: 28px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.memory-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Consistent top alignment */
+
+.memory-card .card-top {
+  width: 100%;
+  min-height: 42px;
+  flex-shrink: 0;
+}
+
+.memory-card .card-icon {
+  flex-shrink: 0;
+}
+
+.memory-card .card-category {
+  margin-top: 25px;
+}
+
+.memory-card h3 {
+  margin-top: 9px;
+  margin-bottom: 8px;
+  line-height: 1.25;
+}
+
+.memory-card p {
+  line-height: 1.7;
+}
+
+/* Keep bottom information aligned */
+
+.memory-card .card-bottom {
+  margin-top: auto;
+  padding-top: 18px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   ANNIVERSARY — COMPACT EDITORIAL LIST
+========================================= */
+
+.anniversary-card .card-category {
+  margin-top: 20px;
+}
+
+.anniversary-card h3 {
+  font-size: 27px;
+  margin-top: 8px;
+  margin-bottom: 7px;
+}
+
+.anniversary-card > .memory-card-content > p,
+.anniversary-card .memory-card-content > p {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* List container */
+
+.card-anniversary-list {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  gap: 0;
+
+  margin-top: 13px;
+  padding: 0;
+
+  border-top: 1px solid var(--border-color);
+}
+
+/* Individual row */
+
+.card-anniversary-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+
+  padding: 7px 2px;
+
+  color: var(--dark);
+  text-decoration: none;
+
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  transition:
+    padding 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+}
+
+/* Year number */
+
+.anniversary-year {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
+  border-radius: 50%;
+
+  color: var(--rose);
+  background: rgba(188, 120, 134, 0.10);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Text */
+
+.anniversary-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+
+  min-width: 0;
+}
+
+.anniversary-info strong {
+  color: inherit;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.anniversary-info small {
+  color: var(--muted);
+
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+/* Action */
+
+.anniversary-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 25px;
+
+  color: var(--muted);
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Hover */
+
+.card-anniversary-link:not(.unavailable):hover {
+  padding-left: 7px;
+  padding-right: 5px;
+
+  background: transparent;
+  border-color: var(--rose);
+  transform: none;
+}
+
+.card-anniversary-link:not(.unavailable):hover
+.anniversary-action {
+  color: var(--rose);
+  transform: translate(2px, -2px);
+}
+
+.card-anniversary-link.unavailable {
+  opacity: 0.48;
+  cursor: default;
+}
+
+/* =========================================
+   ANNIVERSARY — IMAGE HOVER STATE
+========================================= */
+
+.anniversary-card:hover .card-anniversary-list {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.anniversary-card:hover .card-anniversary-link {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.anniversary-card:hover .anniversary-year {
+  color: white;
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.anniversary-card:hover .anniversary-info small {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.anniversary-card:hover .anniversary-action {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.anniversary-card:hover
+.card-anniversary-link:not(.unavailable):hover {
+  padding-left: 7px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.anniversary-card:hover
+.card-anniversary-link:not(.unavailable):hover
+.anniversary-action {
+  color: white;
+}
+
+/* Keyboard accessibility */
+
+.anniversary-card .card-anniversary-link:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  .memory-card {
+    min-height: 390px;
+    height: auto;
+    padding: 28px;
+  }
+
+  .anniversary-card .card-category {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .memory-card {
+    min-height: 370px;
+    padding: 23px;
+  }
+
+  .anniversary-card h3 {
+    font-size: 25px;
+  }
+
+  .card-anniversary-list {
+    margin-top: 12px;
+  }
+
+  .card-anniversary-link {
+    min-height: 33px;
+    gap: 10px;
+    padding: 6px 2px;
+  }
+
+  .anniversary-year {
+    width: 25px;
+    height: 25px;
+    font-size: 8px;
+  }
+
+  .anniversary-info strong {
+    font-size: 10px;
+  }
+
+  .anniversary-info small {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-anniversary-link,
+  .anniversary-action {
+    transition: none;
+  }
+}

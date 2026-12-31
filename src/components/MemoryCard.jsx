@@ -5,7 +5,6 @@ import {
   Heart,
 } from "lucide-react";
 
-// Default hover images
 const defaultImages = {
   "01":
     "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=900&q=85",
@@ -64,7 +63,8 @@ function MemoryCard({ item }) {
     defaultImages[item.number] ||
     defaultImages["01"];
 
-  const cardContent = (
+  // HEADER
+  const cardHeader = (
     <>
       <div className="card-top">
         <span className="card-number">
@@ -83,21 +83,33 @@ function MemoryCard({ item }) {
       <h3>{item.title}</h3>
 
       <p>{item.description}</p>
-
-      <div className="card-bottom">
-        <span>{item.date}</span>
-
-        <span className="card-arrow">
-          {isComingSoon ? (
-            <Clock3 size={18} />
-          ) : (
-            <ArrowUpRight size={18} />
-          )}
-        </span>
-      </div>
     </>
   );
 
+  // FOOTER
+  const cardFooter = (
+    <div className="card-bottom">
+      <span>{item.date}</span>
+
+      <span className="card-arrow">
+        {isComingSoon ? (
+          <Clock3 size={18} />
+        ) : (
+          <ArrowUpRight size={18} />
+        )}
+      </span>
+    </div>
+  );
+
+  // DEFAULT CONTENT
+  const cardContent = (
+    <>
+      {cardHeader}
+      {cardFooter}
+    </>
+  );
+
+  // HOVER IMAGE
   const imageLayer = (
     <div className="memory-card-image" aria-hidden="true">
       <img
@@ -110,7 +122,74 @@ function MemoryCard({ item }) {
     </div>
   );
 
-  // Coming Soon Card
+  // ANNIVERSARY CARD
+  if (hasAnniversaries) {
+    return (
+      <div
+        className={`memory-card ${item.color} anniversary-card has-hover-image`}
+      >
+        {imageLayer}
+
+        <div className="memory-card-content">
+          {cardHeader}
+
+          <div
+            className="card-anniversary-list"
+            aria-label="Anniversary collection"
+          >
+            {item.anniversaries.map((anniversary) => {
+              const isAvailable = Boolean(anniversary.link);
+
+              return (
+                <a
+                  key={anniversary.year}
+                  href={anniversary.link || undefined}
+                  target={isAvailable ? "_blank" : undefined}
+                  rel={
+                    isAvailable
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className={`card-anniversary-link ${
+                    isAvailable ? "" : "unavailable"
+                  }`}
+                  aria-label={`${anniversary.title}${
+                    isAvailable ? "" : " - Coming Soon"
+                  }`}
+                  onClick={(event) => {
+                    if (!isAvailable) {
+                      event.preventDefault();
+                    }
+                  }}
+                >
+                  <span className="anniversary-year">
+                    {anniversary.year}
+                  </span>
+
+                  <span className="anniversary-info">
+                    <strong>{anniversary.title}</strong>
+                    <small>{anniversary.description}</small>
+                  </span>
+
+                  <span className="anniversary-action">
+                    {isAvailable ? (
+                      <ArrowUpRight size={16} />
+                    ) : (
+                      <Clock3 size={15} />
+                    )}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+
+          {cardFooter}
+        </div>
+      </div>
+    );
+  }
+
+  // COMING SOON CARD
   if (isComingSoon) {
     return (
       <div
@@ -126,69 +205,7 @@ function MemoryCard({ item }) {
     );
   }
 
-  // Anniversary Collection Card
-  if (hasAnniversaries) {
-    return (
-      <div
-        className={`memory-card ${item.color} anniversary-card has-hover-image`}
-      >
-        {imageLayer}
-
-        <div className="memory-card-content">
-          {cardContent}
-
-          <div className="card-anniversary-list">
-            {item.anniversaries.map((anniversary) => (
-              <a
-                key={anniversary.year}
-                href={anniversary.link || undefined}
-                target={anniversary.link ? "_blank" : undefined}
-                rel={
-                  anniversary.link
-                    ? "noopener noreferrer"
-                    : undefined
-                }
-                className={`card-anniversary-link ${
-                  anniversary.link ? "" : "unavailable"
-                }`}
-                aria-label={`${anniversary.title}${
-                  anniversary.link ? "" : " - Coming Soon"
-                }`}
-                onClick={(event) => {
-                  if (!anniversary.link) {
-                    event.preventDefault();
-                  }
-                }}
-              >
-                <span className="anniversary-year">
-                  <Heart
-                    size={15}
-                    strokeWidth={1.7}
-                  />
-                  <strong>{anniversary.year}</strong>
-                </span>
-
-                <span className="anniversary-info">
-                  <strong>{anniversary.title}</strong>
-                  <small>{anniversary.description}</small>
-                </span>
-
-                <span className="anniversary-action">
-                  {anniversary.link ? (
-                    <ArrowUpRight size={17} />
-                  ) : (
-                    <Clock3 size={17} />
-                  )}
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // Social Links Card
+  // SOCIAL LINKS CARD
   if (hasSocialLinks) {
     return (
       <div
@@ -197,7 +214,7 @@ function MemoryCard({ item }) {
         {imageLayer}
 
         <div className="memory-card-content">
-          {cardContent}
+          {cardHeader}
 
           <div className="card-social-links">
             {item.socialLinks.map((social) => (
@@ -223,12 +240,14 @@ function MemoryCard({ item }) {
               </a>
             ))}
           </div>
+
+          {cardFooter}
         </div>
       </div>
     );
   }
 
-  // Normal Memory Card
+  // NORMAL CARD
   return (
     <a
       href={item.link}
