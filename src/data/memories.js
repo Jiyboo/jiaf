@@ -30,29 +30,29 @@ export const memories = [
     color: "cream",
     label: "Interaction",
   },
-  {
-    number: "03",
-    category: "OUR SOCIALS",
-    title: "Find Us Here",
-    description:
-      "Two different profiles, two individual stories, connected by one beautiful journey.",
-    date: "A little glimpse of us",
-    icon: BookHeart,
-    color: "rose",
-    label: "Instagram",
-    socialLinks: [
-      {
-        name: "Afsal",
-        username: "@afsl.co",
-        link: "https://www.instagram.com/afsl.co/",
-      },
-      {
-        name: "Jijie",
-        username: "@07jijie_",
-        link: "https://www.instagram.com/07jijie_/",
-      },
-    ],
-  },
+{
+  number: "03",
+  category: "OUR SOCIALS",
+  title: "Find Us Here",
+  description:
+    "Two different profiles, two individual stories, connected by one beautiful journey.",
+  date: "A little glimpse of us",
+  icon: BookHeart,
+  color: "rose",
+  label: "Instagram",
+  socialLinks: [
+    {
+      name: "Afsal",
+      username: "@afsl.co",
+      link: "https://www.instagram.com/afsl.co/",
+    },
+    {
+      name: "Jijie",
+      username: "@07jijie_",
+      link: "https://www.instagram.com/07jijie_/",
+    },
+  ],
+},
   {
     number: "04",
     category: "NOT AVAILABLE",
