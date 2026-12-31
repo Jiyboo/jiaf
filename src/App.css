@@ -1162,17 +1162,46 @@ button {
 
 .relationship-section {
   position: relative;
+  isolation: isolate;
   width: 100%;
-  padding: 110px 24px;
+  padding: 115px 24px 105px;
   overflow: hidden;
-  background: #fffaf9;
-  color: #393034;
+
+  background: var(--section-bg);
+  color: var(--dark);
+
   transition:
-    background 0.4s ease,
-    color 0.4s ease;
+    background var(--theme-transition),
+    color var(--theme-transition);
+}
+
+.relationship-section::before,
+.relationship-section::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.35;
+}
+
+.relationship-section::before {
+  top: 5%;
+  left: -190px;
+  background: var(--pink);
+}
+
+.relationship-section::after {
+  right: -190px;
+  bottom: 5%;
+  background: var(--card-rose);
 }
 
 .relationship-container {
+  position: relative;
   width: 100%;
   max-width: 1000px;
   margin: 0 auto;
@@ -1189,33 +1218,46 @@ button {
 }
 
 .relationship-eyebrow {
-  display: inline-block;
-  margin-bottom: 18px;
-  color: #c47b8b;
-  font-size: 11px;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-bottom: 22px;
+
+  color: var(--rose);
+  font-size: 10px;
+  font-weight: 600;
   letter-spacing: 3px;
+}
+
+.relationship-eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: var(--rose);
+  opacity: 0.65;
 }
 
 .relationship-heading h2 {
   margin: 0;
-  font-family: inherit;
-  font-size: clamp(42px, 7vw, 76px);
-  font-weight: 600;
+
+  font-family: var(--serif);
+  font-size: clamp(43px, 7vw, 76px);
+  font-weight: 500;
   line-height: 1.12;
-  letter-spacing: -3px;
+  letter-spacing: -2.5px;
 }
 
 .relationship-heading h2 span {
-  color: #d58c9b;
+  color: var(--rose);
   font-style: italic;
 }
 
 .relationship-heading p {
   max-width: 440px;
-  margin: 20px auto 0;
-  color: #91858a;
-  font-size: 14px;
+  margin: 22px auto 0;
+
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.9;
 }
 
@@ -1225,99 +1267,135 @@ button {
 
 .relationship-card {
   position: relative;
+  isolation: isolate;
+
+  width: 100%;
   max-width: 820px;
   margin: 0 auto;
   padding: 48px 55px;
+
   overflow: hidden;
 
-  background: #ffffff;
-  border: 1px solid #f2e4e7;
-  border-radius: 24px;
+  background: var(--card-cream);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
 
   box-shadow:
-    0 20px 70px rgba(176, 111, 128, 0.08),
-    0 2px 10px rgba(0, 0, 0, 0.02);
+    0 25px 70px var(--shadow-color),
+    0 3px 12px rgba(188, 120, 134, 0.04);
 
   text-align: center;
 
   transition:
-    background 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+    background var(--theme-transition),
+    border-color var(--theme-transition),
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
 }
 
-/* Decorative background */
+.relationship-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 80px var(--shadow-color);
+}
+
 .relationship-card::before,
 .relationship-card::after {
   position: absolute;
+  z-index: -1;
+
   content: "♡";
-  color: rgba(213, 140, 155, 0.09);
-  font-size: 150px;
+
+  color: var(--rose);
+  opacity: 0.055;
+
+  font-family: var(--serif);
+  font-size: 190px;
+  line-height: 1;
+
   pointer-events: none;
+  user-select: none;
 }
 
 .relationship-card::before {
-  top: -55px;
-  left: -25px;
+  top: -75px;
+  left: -30px;
+  transform: rotate(-18deg);
 }
 
 .relationship-card::after {
-  right: -25px;
-  bottom: -65px;
+  right: -35px;
+  bottom: -85px;
+  transform: rotate(18deg);
 }
 
-.relationship-card-header {
-  position: relative;
-  z-index: 1;
+/* ========================================
+   CARD HEADER
+======================================== */
 
+.relationship-card-header {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
 
-  margin-bottom: 35px;
+  margin-bottom: 38px;
 }
 
 .relationship-heart {
-  color: #d58c9b;
-  font-size: 16px;
+  color: var(--rose);
+  font-size: 14px;
+  opacity: 0.8;
 }
 
 .relationship-status {
-  color: #c47b8b;
-  font-size: 10px;
+  color: var(--rose);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 /* ========================================
-   ANNIVERSARY
+   ANNIVERSARY DATE
 ======================================== */
 
 .relationship-anniversary {
   position: relative;
-  z-index: 1;
 }
 
-.relationship-anniversary > span {
-  color: #a89ba0;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
+.relationship-overline {
+  display: block;
+
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
 }
 
 .relationship-anniversary h3 {
-  margin: 12px 0 7px;
-  color: #c77e90;
-  font-size: clamp(23px, 4vw, 34px);
-  font-weight: 600;
+  margin: 13px 0 9px;
+
+  color: var(--rose);
+  font-family: var(--serif);
+  font-size: clamp(25px, 4vw, 35px);
+  font-weight: 500;
   letter-spacing: -0.8px;
 }
 
 .relationship-anniversary p {
-  margin: 0;
-  color: #a89ba0;
-  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.relationship-date-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rose);
 }
 
 /* ========================================
@@ -1325,26 +1403,28 @@ button {
 ======================================== */
 
 .relationship-divider {
-  position: relative;
-  z-index: 1;
-
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 15px;
 
   margin: 35px 0;
-  color: #d58c9b;
+
+  color: var(--rose);
   font-size: 18px;
 }
 
 .relationship-divider::before,
 .relationship-divider::after {
-  width: 100%;
-  max-width: 170px;
-  height: 1px;
   content: "";
-  background: #f0dfe3;
+  width: 100%;
+  max-width: 180px;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.relationship-divider span {
+  line-height: 1;
 }
 
 /* ========================================
@@ -1352,12 +1432,9 @@ button {
 ======================================== */
 
 .relationship-grid {
-  position: relative;
-  z-index: 1;
-
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
 }
 
 .relationship-item {
@@ -1366,95 +1443,116 @@ button {
   justify-content: center;
   align-items: center;
 
-  min-height: 110px;
-  padding: 15px 8px;
+  min-width: 0;
+  min-height: 112px;
+  padding: 17px 8px;
 
-  background: #fff8f9;
-  border: 1px solid #f7e9ec;
-  border-radius: 14px;
+  background: var(--message-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
 
   transition:
     transform 0.3s ease,
-    background 0.3s ease,
+    background var(--theme-transition),
     border-color 0.3s ease;
 }
 
 .relationship-item:hover {
   transform: translateY(-4px);
-  background: #fff1f4;
-  border-color: #e8bdc7;
+  border-color: var(--rose);
 }
 
 .relationship-value {
-  color: #c77e90;
-  font-size: clamp(28px, 5vw, 42px);
+  color: var(--rose);
+
+  font-size: clamp(29px, 4.5vw, 42px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .relationship-label {
-  margin-top: 8px;
-  color: #a89ba0;
-  font-size: 10px;
+  margin-top: 9px;
+
+  color: var(--muted);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 /* ========================================
-   SECONDS
+   LIVE SECONDS
 ======================================== */
 
 .relationship-seconds {
-  position: relative;
-  z-index: 1;
-
   display: flex;
   flex-direction: column;
   align-items: center;
 
-  margin-top: 38px;
-  padding: 28px 15px;
+  position: relative;
 
-  background: linear-gradient(
-    135deg,
-    #fff5f7,
-    #fffafb
-  );
+  margin-top: 22px;
+  padding: 30px 15px 25px;
 
-  border: 1px solid #f4e5e9;
-  border-radius: 16px;
+  background: var(--pink);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+
+  transition:
+    background var(--theme-transition),
+    border-color var(--theme-transition);
+}
+
+.seconds-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.seconds-indicator {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+  background: var(--rose);
+
+  box-shadow: 0 0 0 4px rgba(188, 120, 134, 0.12);
 }
 
 .seconds-label {
-  color: #b48b96;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 2px;
 }
 
 .seconds-value {
-  margin: 8px 0 2px;
-  color: #d17f94;
-  font-size: clamp(55px, 9vw, 78px);
+  margin: 9px 0 1px;
+
+  color: var(--rose);
+  font-family: var(--sans);
+  font-size: clamp(58px, 9vw, 82px);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: -3px;
 }
 
 .seconds-unit {
-  color: #aa929a;
-  font-size: 10px;
+  color: var(--muted);
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 3px;
 }
 
 .seconds-heart {
-  margin-top: 13px;
-  color: #d58c9b;
-  font-size: 16px;
-  animation: relationshipHeartbeat 1.5s ease-in-out infinite;
+  margin-top: 16px;
+
+  color: var(--rose);
+  font-size: 15px;
+
+  animation: relationshipHeartbeat 1.8s ease-in-out infinite;
 }
 
 @keyframes relationshipHeartbeat {
@@ -1464,7 +1562,7 @@ button {
   }
 
   15% {
-    transform: scale(1.2);
+    transform: scale(1.18);
   }
 
   30% {
@@ -1472,7 +1570,7 @@ button {
   }
 
   45% {
-    transform: scale(1.15);
+    transform: scale(1.12);
   }
 }
 
@@ -1481,13 +1579,22 @@ button {
 ======================================== */
 
 .relationship-card-footer {
-  position: relative;
-  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
 
   margin-top: 28px;
-  color: #b09ca3;
+
+  color: var(--muted);
+  font-family: var(--serif);
   font-size: 12px;
   font-style: italic;
+}
+
+.footer-heart {
+  color: var(--rose);
+  font-size: 14px;
 }
 
 /* ========================================
@@ -1502,24 +1609,27 @@ button {
 
 .quote-mark {
   display: block;
-  height: 35px;
-  color: #d58c9b;
-  font-family: Georgia, serif;
-  font-size: 55px;
+  height: 38px;
+
+  color: var(--rose);
+  font-family: var(--serif);
+  font-size: 60px;
   line-height: 1;
+  opacity: 0.8;
 }
 
 .relationship-quote p {
-  margin: 10px 0 18px;
-  color: #81747a;
-  font-family: Georgia, serif;
+  margin: 12px 0 20px;
+
+  color: var(--muted);
+  font-family: var(--serif);
   font-size: clamp(17px, 3vw, 22px);
   font-style: italic;
   line-height: 1.7;
 }
 
 .quote-signature {
-  color: #c47b8b;
+  color: var(--rose);
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -1529,123 +1639,200 @@ button {
    DARK THEME
 ======================================== */
 
-:root[data-theme="dark"] .relationship-section {
-  background: #171416;
-  color: #f5e9ed;
-}
-
 :root[data-theme="dark"] .relationship-card {
-  background: #211b1f;
-  border-color: #3a2b32;
-
   box-shadow:
-    0 20px 70px rgba(0, 0, 0, 0.2);
-}
-
-:root[data-theme="dark"] .relationship-item {
-  background: #2b2227;
-  border-color: #3b2d33;
-}
-
-:root[data-theme="dark"] .relationship-item:hover {
-  background: #38272e;
-  border-color: #704452;
-}
-
-:root[data-theme="dark"] .relationship-divider::before,
-:root[data-theme="dark"] .relationship-divider::after {
-  background: #463139;
+    0 25px 70px rgba(0, 0, 0, 0.22);
 }
 
 :root[data-theme="dark"] .relationship-seconds {
-  background: linear-gradient(
-    135deg,
-    #302128,
-    #261d22
-  );
-
-  border-color: #44313a;
+  background: var(--card-pink);
 }
 
-:root[data-theme="dark"] .relationship-heading p,
-:root[data-theme="dark"] .relationship-quote p {
-  color: #b5a4ab;
+:root[data-theme="dark"] .relationship-item:hover {
+  background: var(--card-rose);
 }
 
 /* ========================================
-   RESPONSIVE
+   RESPONSIVE TABLET
 ======================================== */
 
 @media (max-width: 768px) {
   .relationship-section {
-    padding: 80px 20px;
+    padding: 85px 20px;
   }
 
   .relationship-heading {
     margin-bottom: 40px;
   }
 
+  .relationship-heading h2 {
+    font-size: clamp(42px, 9vw, 62px);
+  }
+
   .relationship-card {
-    padding: 35px 25px;
-    border-radius: 20px;
+    padding: 38px 28px;
+    border-radius: 17px;
   }
 
-  .relationship-grid {
-    gap: 12px;
-  }
-
-  .relationship-item {
-    min-height: 95px;
+  .relationship-card-header {
+    margin-bottom: 30px;
   }
 
   .relationship-divider {
     margin: 28px 0;
   }
-}
-
-@media (max-width: 480px) {
-  .relationship-section {
-    padding: 65px 16px;
-  }
-
-  .relationship-heading h2 {
-    letter-spacing: -1.5px;
-  }
-
-  .relationship-card {
-    padding: 30px 15px;
-  }
 
   .relationship-grid {
-    gap: 9px;
+    gap: 10px;
   }
 
   .relationship-item {
-    min-height: 85px;
-    padding: 12px 4px;
-    border-radius: 11px;
-  }
-
-  .relationship-value {
-    font-size: 29px;
-  }
-
-  .relationship-label {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .relationship-anniversary h3 {
-    font-size: 24px;
-  }
-
-  .relationship-seconds {
-    margin-top: 25px;
-    padding: 25px 10px;
+    min-height: 100px;
   }
 
   .relationship-quote {
-    margin-top: 40px;
+    margin-top: 42px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .relationship-section {
+    padding: 70px 16px;
+  }
+
+  .relationship-heading {
+    margin-bottom: 32px;
+  }
+
+  .relationship-eyebrow {
+    gap: 8px;
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .relationship-eyebrow-line {
+    width: 16px;
+  }
+
+  .relationship-heading h2 {
+    font-size: clamp(39px, 11vw, 52px);
+    letter-spacing: -1.5px;
+  }
+
+  .relationship-heading p {
+    max-width: 320px;
+    font-size: 12px;
+  }
+
+  .relationship-card {
+    padding: 30px 15px 25px;
+    border-radius: 15px;
+  }
+
+  .relationship-card-header {
+    gap: 11px;
+    margin-bottom: 27px;
+  }
+
+  .relationship-status {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .relationship-anniversary h3 {
+    font-size: 25px;
+  }
+
+  .relationship-anniversary p {
+    font-size: 10px;
+  }
+
+  .relationship-divider {
+    margin: 25px 0;
+  }
+
+  .relationship-grid {
+    gap: 8px;
+  }
+
+  .relationship-item {
+    min-height: 82px;
+    padding: 12px 3px;
+    border-radius: 10px;
+  }
+
+  .relationship-value {
+    font-size: clamp(24px, 7vw, 31px);
+  }
+
+  .relationship-label {
+    margin-top: 7px;
+    font-size: 7px;
+    letter-spacing: 0.8px;
+  }
+
+  .relationship-seconds {
+    margin-top: 15px;
+    padding: 25px 10px 20px;
+  }
+
+  .seconds-value {
+    font-size: 65px;
+  }
+
+  .relationship-card-footer {
+    gap: 7px;
+    margin-top: 22px;
+    font-size: 10px;
+  }
+
+  .relationship-quote {
+    margin-top: 38px;
+  }
+
+  .relationship-quote p {
+    font-size: 17px;
+  }
+
+  .quote-signature {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+  .relationship-card {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+
+  .relationship-grid {
+    gap: 6px;
+  }
+
+  .relationship-item {
+    min-height: 75px;
+  }
+
+  .relationship-value {
+    font-size: 23px;
+  }
+
+  .relationship-label {
+    font-size: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .relationship-card-footer {
+    font-size: 9px;
   }
 }
 
@@ -1654,11 +1841,16 @@ button {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  .relationship-section *,
-  .relationship-section *::before,
-  .relationship-section *::after {
-    animation: none !important;
-    transition: none !important;
+  .relationship-card,
+  .relationship-item,
+  .seconds-heart {
+    animation: none;
+    transition: none;
+  }
+
+  .relationship-card:hover,
+  .relationship-item:hover {
+    transform: none;
   }
 }
 /* ========================================

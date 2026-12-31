@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 
-
-// Relationship starting date: December 31, 2025 at 01:00 WIB
-const RELATIONSHIP_START = new Date(2025, 11, 31, 1, 0, 0);
+// 31 December 2025, 01:00 WIB
+const RELATIONSHIP_START = new Date("2025-12-31T01:00:00+07:00");
 
 const addCalendarMonths = (date, months) => {
   const result = new Date(date);
@@ -36,7 +35,6 @@ const calculateRelationshipDuration = (start, end) => {
     };
   }
 
-  // Calculate complete calendar months
   let totalMonths =
     (end.getFullYear() - start.getFullYear()) * 12 +
     (end.getMonth() - start.getMonth());
@@ -51,7 +49,6 @@ const calculateRelationshipDuration = (start, end) => {
   const years = Math.floor(totalMonths / 12);
   const months = totalMonths % 12;
 
-  // Calculate remaining elapsed time
   let remaining = end.getTime() - calendarAnchor.getTime();
 
   const weeks = Math.floor(
@@ -92,21 +89,17 @@ const calculateRelationshipDuration = (start, end) => {
   };
 };
 
-const formatNumber = (number) => {
-  return String(number).padStart(2, "0");
-};
+const formatNumber = (number) => String(number).padStart(2, "0");
 
 function RelationshipCounter() {
-  const [currentTime, setCurrentTime] = useState(
-    () => new Date()
-  );
+  const [currentTime, setCurrentTime] = useState(() => new Date());
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const timer = window.setInterval(() => {
       setCurrentTime(new Date());
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => window.clearInterval(timer);
   }, []);
 
   const duration = calculateRelationshipDuration(
@@ -115,46 +108,30 @@ function RelationshipCounter() {
   );
 
   const durationItems = [
-    {
-      label: "Years",
-      value: duration.years,
-    },
-    {
-      label: "Months",
-      value: duration.months,
-    },
-    {
-      label: "Weeks",
-      value: duration.weeks,
-    },
-    {
-      label: "Days",
-      value: duration.days,
-    },
-    {
-      label: "Hours",
-      value: duration.hours,
-    },
-    {
-      label: "Minutes",
-      value: duration.minutes,
-    },
+    { label: "Years", value: duration.years },
+    { label: "Months", value: duration.months },
+    { label: "Weeks", value: duration.weeks },
+    { label: "Days", value: duration.days },
+    { label: "Hours", value: duration.hours },
+    { label: "Minutes", value: duration.minutes },
   ];
 
   return (
     <section
       className="relationship-section"
       id="our-journey"
+      aria-labelledby="relationship-title"
     >
       <div className="relationship-container">
-
-        {/* Section Heading */}
-        <div className="relationship-heading">
+        {/* Section heading */}
+        <header className="relationship-heading">
           <span className="relationship-eyebrow">
+            <span className="relationship-eyebrow-line" />
             A LITTLE REMINDER OF US
+            <span className="relationship-eyebrow-line" />
           </span>
 
-          <h2>
+          <h2 id="relationship-title">
             Every Second,
             <br />
             <span>With You.</span>
@@ -165,13 +142,12 @@ function RelationshipCounter() {
             of our story. And I would choose you,
             over and over again.
           </p>
-        </div>
+        </header>
 
-        {/* Main Counter Card */}
+        {/* Counter card */}
         <div className="relationship-card">
-
           <div className="relationship-card-header">
-            <span className="relationship-heart">
+            <span className="relationship-heart" aria-hidden="true">
               ♥
             </span>
 
@@ -179,32 +155,38 @@ function RelationshipCounter() {
               OUR LOVE STORY
             </span>
 
-            <span className="relationship-heart">
+            <span className="relationship-heart" aria-hidden="true">
               ♥
             </span>
           </div>
 
+          {/* Starting date */}
           <div className="relationship-anniversary">
-            <span>TOGETHER SINCE</span>
+            <span className="relationship-overline">
+              OUR JOURNEY BEGAN ON
+            </span>
 
             <h3>31 December 2025</h3>
 
-            <p>01:00 AM · A moment worth remembering</p>
+            <p>
+              <span className="relationship-date-dot" />
+              01:00 AM · A moment worth remembering
+            </p>
           </div>
 
-          <div className="relationship-divider">
+          <div className="relationship-divider" aria-hidden="true">
             <span>♡</span>
           </div>
 
-          {/* Years, Months, Weeks, Days, Hours, Minutes */}
-          <div className="relationship-grid">
+          {/* Duration */}
+          <div
+            className="relationship-grid"
+            aria-label="Relationship duration"
+          >
             {durationItems.map((item) => (
-              <div
-                className="relationship-item"
-                key={item.label}
-              >
+              <div className="relationship-item" key={item.label}>
                 <span className="relationship-value">
-                  {item.value}
+                  {formatNumber(item.value)}
                 </span>
 
                 <span className="relationship-label">
@@ -214,13 +196,21 @@ function RelationshipCounter() {
             ))}
           </div>
 
-          {/* Live Seconds Counter */}
+          {/* Live seconds */}
           <div className="relationship-seconds">
-            <span className="seconds-label">
-              AND EVERY SECOND...
-            </span>
+            <div className="seconds-heading">
+              <span className="seconds-indicator" />
+              <span className="seconds-label">
+                AND EVERY SECOND...
+              </span>
+            </div>
 
-            <div className="seconds-value">
+            <div
+              className="seconds-value"
+              role="timer"
+              aria-live="off"
+              aria-label={`${duration.seconds} seconds`}
+            >
               {formatNumber(duration.seconds)}
             </div>
 
@@ -228,23 +218,33 @@ function RelationshipCounter() {
               SECONDS
             </span>
 
-            <span className="seconds-heart">
+            <span className="seconds-heart" aria-hidden="true">
               ♥
             </span>
           </div>
 
           <div className="relationship-card-footer">
+            <span className="footer-heart" aria-hidden="true">
+              ♡
+            </span>
+
             <span>
               {duration.started
-                ? "Our story continues..."
+                ? "Our story continues, one second at a time."
                 : "Our beautiful story is about to begin."}
+            </span>
+
+            <span className="footer-heart" aria-hidden="true">
+              ♡
             </span>
           </div>
         </div>
 
-        {/* Romantic Closing */}
-        <div className="relationship-quote">
-          <span className="quote-mark">“</span>
+        {/* Closing quote */}
+        <footer className="relationship-quote">
+          <span className="quote-mark" aria-hidden="true">
+            “
+          </span>
 
           <p>
             It was never about counting the days,
@@ -254,8 +254,7 @@ function RelationshipCounter() {
           <span className="quote-signature">
             WITH LOVE, ALWAYS.
           </span>
-        </div>
-
+        </footer>
       </div>
     </section>
   );
