@@ -47,7 +47,7 @@ export const memories = [
       link: "https://www.instagram.com/afsl.co/",
     },
     {
-      name: "Jijie",
+      name: "Mujianti",
       username: "@07jijie_",
       link: "https://www.instagram.com/07jijie_/",
     },
