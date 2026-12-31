@@ -1661,3 +1661,377 @@ button {
     transition: none !important;
   }
 }
+/* ========================================
+   JIAF — PREMIUM NAVBAR
+======================================== */
+
+.navbar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  width: min(1180px, calc(100% - 48px));
+  min-height: 72px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 0 26px;
+
+  background: color-mix(in srgb, var(--navbar-bg) 88%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 0 8px 35px var(--shadow-color);
+
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border: none;
+  background: transparent;
+  color: var(--dark);
+
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: white;
+  background: linear-gradient(135deg, #d99aa8, #bc7886);
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(188, 120, 134, 0.25);
+
+  transition: transform 0.3s ease;
+}
+
+.brand:hover .brand-icon {
+  transform: rotate(-12deg) scale(1.08);
+}
+
+.brand-dot {
+  color: var(--rose);
+}
+
+/* NAVIGATION */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 13px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--rose);
+  transform: translateY(-1px);
+}
+
+/* ACTIVE NAVIGATION */
+
+.nav-link.active {
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.nav-link-indicator {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--rose);
+  border-radius: 10px;
+
+  transform: translateX(-50%);
+  transition: width 0.3s ease;
+}
+
+.nav-link.active .nav-link-indicator {
+  width: 18px;
+}
+
+/* ACTIONS */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* THEME BUTTON */
+
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--rose);
+  background: var(--card-pink);
+
+  border: 1px solid var(--border-color);
+  border-radius: 13px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg);
+  background: var(--card-rose);
+}
+
+/* CTA */
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 17px;
+
+  color: white;
+  background: linear-gradient(135deg, #d99aa8, #bc7886);
+
+  border: none;
+  border-radius: 13px;
+
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(188, 120, 134, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(188, 120, 134, 0.3);
+}
+
+/* MOBILE MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+
+  width: 40px;
+  height: 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  color: var(--dark);
+  background: var(--card-pink);
+
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE NAVBAR
+======================================== */
+
+@media (max-width: 900px) {
+  .navbar {
+    width: calc(100% - 32px);
+    padding: 0 18px;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding: 12px 9px;
+    font-size: 11px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    top: 12px;
+    width: calc(100% - 28px);
+    min-height: 64px;
+    padding: 0 15px;
+    border-radius: 18px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .brand-icon {
+    width: 33px;
+    height: 33px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    padding: 12px;
+
+    background: var(--navbar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    box-shadow: 0 12px 35px var(--shadow-color);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-link {
+    justify-content: flex-start;
+    padding: 13px 15px;
+
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: var(--card-pink);
+  }
+
+  .nav-link-indicator {
+    left: auto;
+    right: 15px;
+    bottom: 50%;
+
+    transform: translateY(50%);
+  }
+
+  .nav-link.active .nav-link-indicator {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .nav-link,
+  .nav-link-indicator,
+  .brand-icon,
+  .theme-toggle,
+  .nav-cta,
+  .nav-links {
+    transition: none;
+  }
+}

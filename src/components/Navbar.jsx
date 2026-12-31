@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from "react";
 import {
   Heart,
   ArrowUpRight,
@@ -15,8 +15,11 @@ function Navbar({
   theme,
   toggleTheme,
 }) {
+  const [activeSection, setActiveSection] = useState("home");
+
   const navigation = [
     { label: "Home", target: "home" },
+    { label: "Our Journey", target: "our-journey" },
     { label: "Our Universe", target: "universe" },
     { label: "Memories", target: "memories" },
     { label: "Love Note", target: "message" },
@@ -24,34 +27,84 @@ function Navbar({
 
   const isDark = theme === "dark";
 
+  // Deteksi section yang sedang terlihat
+  useEffect(() => {
+    const handleScroll = () => {
+      const marker = window.scrollY + window.innerHeight * 0.35;
+
+      let current = "home";
+
+      navigation.forEach((item) => {
+        const section = document.getElementById(item.target);
+
+        if (section && section.offsetTop <= marker) {
+          current = item.target;
+        }
+      });
+
+      setActiveSection(current);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
+
+  const handleNavigation = (target) => {
+    scrollTo(target);
+
+    if (menuOpen) {
+      toggleMenu();
+    }
+  };
+
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${menuOpen ? "navbar-menu-open" : ""}`}>
       {/* BRAND */}
-      <a className="brand" href="#home">
+      <button
+        className="brand"
+        onClick={() => handleNavigation("home")}
+        aria-label="Go to Home"
+      >
         <span className="brand-icon">
           <Heart size={17} fill="currentColor" />
         </span>
 
-        <span>
+        <span className="brand-name">
           JIAF<span className="brand-dot">.</span>
         </span>
-      </a>
+      </button>
 
       {/* NAVIGATION */}
       <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-        {navigation.map((item) => (
-          <button
-            key={item.target}
-            onClick={() => scrollTo(item.target)}
-          >
-            {item.label}
-          </button>
-        ))}
+        {navigation.map((item) => {
+          const isActive = activeSection === item.target;
+
+          return (
+            <button
+              key={item.target}
+              className={`nav-link ${isActive ? "active" : ""}`}
+              onClick={() => handleNavigation(item.target)}
+              aria-current={isActive ? "page" : undefined}
+            >
+              <span>{item.label}</span>
+              <span className="nav-link-indicator" />
+            </button>
+          );
+        })}
       </div>
 
       {/* ACTIONS */}
       <div className="nav-actions">
-
         {/* THEME TOGGLE */}
         <button
           className="theme-toggle"
@@ -59,9 +112,7 @@ function Navbar({
           aria-label={
             isDark ? "Switch to light mode" : "Switch to dark mode"
           }
-          title={
-            isDark ? "Switch to Light Mode" : "Switch to Dark Mode"
-          }
+          title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
           aria-pressed={isDark}
         >
           <span className="theme-icon-wrapper">
@@ -73,22 +124,23 @@ function Navbar({
           </span>
         </button>
 
+        {/* CTA */}
+        <button
+          className="nav-cta"
+          onClick={() => handleNavigation("memories")}
+        >
+          <span>Explore Us</span>
+          <ArrowUpRight size={15} />
+        </button>
+
         {/* MOBILE MENU */}
         <button
           className="menu-toggle"
           onClick={toggleMenu}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={menuOpen}
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-
-        {/* CTA */}
-        <button
-          className="nav-cta"
-          onClick={() => scrollTo("memories")}
-        >
-          Explore Us <ArrowUpRight size={15} />
         </button>
       </div>
     </nav>
