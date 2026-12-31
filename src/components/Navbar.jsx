@@ -126,9 +126,12 @@ function Navbar({
     [scrollTo, menuOpen, toggleMenu]
   );
 
-  const handleThemeToggle = useCallback(() => {
-    toggleTheme?.();
-  }, [toggleTheme]);
+const handleThemeToggle = useCallback(
+  (event) => {
+    toggleTheme?.(event);
+  },
+  [toggleTheme]
+);
 
   return (
     <nav
