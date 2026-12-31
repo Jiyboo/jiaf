@@ -91,10 +91,10 @@ export const memories = [
   {
     number: "04",
     category: "NOT AVAILABLE",
-    title: "Letters For You",
+    title: "NOT AVAILABLE",
     description:
-      "Some feelings don't need letters. They simply live quietly in the heart.",
-    date: "A private collection",
+      "NOT AVAILABLENOT AVAILABLE",
+    date: "coming Soon",
     icon: Mail,
     link: null,
     color: "lavender",
