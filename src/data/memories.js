@@ -1,3 +1,4 @@
+
 import {
   Gift,
   Camera,
@@ -6,18 +7,47 @@ import {
 } from "lucide-react";
 
 export const memories = [
+  // 01 - OUR ANNIVERSARIES
   {
     number: "01",
-    category: "SPECIAL DAY",
-    title: "First Anniversary",
+    category: "OUR JOURNEY",
+    title: "Our Anniversaries",
     description:
-      "A little celebration of the day our beautiful story began.",
-    date: "Our special day",
+      "Every year, another chapter of our love story. A collection of moments, memories, and milestones we share together.",
+    date: "Growing together, year by year",
     icon: Gift,
-    link: "https://1stjiaf.vercel.app/",
     color: "pink",
     label: "Anniversary",
+
+    anniversaries: [
+      {
+        year: "01",
+        title: "First Anniversary",
+        description: "Our first year together.",
+        link: "https://1stjiaf.vercel.app/",
+      },
+      {
+        year: "02",
+        title: "Second Anniversary",
+        description: "Another year of us.",
+        link: null,
+      },
+      {
+        year: "03",
+        title: "Third Anniversary",
+        description: "Three years of memories.",
+        link: null,
+      },
+      {
+        year: "04",
+        title: "Fourth Anniversary",
+        description: "Our story continues.",
+        link: null,
+      },
+    ],
   },
+
+  // 02 - INTERACTIVE EXPERIENCE
   {
     number: "02",
     category: "INTERACTIVE EXPERIENCE",
@@ -30,29 +60,34 @@ export const memories = [
     color: "cream",
     label: "Interaction",
   },
-{
-  number: "03",
-  category: "OUR SOCIALS",
-  title: "Find Us Here",
-  description:
-    "Two different profiles, two individual stories, connected by one beautiful journey.",
-  date: "A little glimpse of us",
-  icon: BookHeart,
-  color: "rose",
-  label: "Instagram",
-  socialLinks: [
-    {
-      name: "Afsal",
-      username: "@afsl.co",
-      link: "https://www.instagram.com/afsl.co/",
-    },
-    {
-      name: "Mujianti",
-      username: "@07jijie_",
-      link: "https://www.instagram.com/07jijie_/",
-    },
-  ],
-},
+
+  // 03 - SOCIAL MEDIA
+  {
+    number: "03",
+    category: "OUR SOCIALS",
+    title: "Find Us Here",
+    description:
+      "Two different profiles, two individual stories, connected by one beautiful journey.",
+    date: "A little glimpse of us",
+    icon: BookHeart,
+    color: "rose",
+    label: "Instagram",
+
+    socialLinks: [
+      {
+        name: "Afsal",
+        username: "@afsl.co",
+        link: "https://www.instagram.com/afsl.co/",
+      },
+      {
+        name: "Mujianti",
+        username: "@07jijie_",
+        link: "https://www.instagram.com/07jijie_/",
+      },
+    ],
+  },
+
+  // 04 - COMING SOON
   {
     number: "04",
     category: "NOT AVAILABLE",
