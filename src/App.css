@@ -2035,3 +2035,187 @@ button {
     transition: none;
   }
 }
+
+/* ========================================
+   MEMORY CARD — HOVER IMAGE REVEAL
+======================================== */
+
+.memory-card.has-hover-image {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+}
+
+/* IMAGE */
+
+.memory-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  border-radius: inherit;
+
+  opacity: 0;
+  transform: scale(1.04);
+
+  transition:
+    opacity 0.65s ease,
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.memory-card-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+
+  transform: scale(1.08);
+
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.6s ease;
+}
+
+/* IMAGE OVERLAY */
+
+.memory-card-image-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(35, 22, 29, 0.12) 0%,
+      rgba(35, 22, 29, 0.35) 45%,
+      rgba(35, 22, 29, 0.78) 100%
+    );
+
+  opacity: 0;
+
+  transition: opacity 0.6s ease;
+}
+
+/* CONTENT */
+
+.memory-card-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  height: 100%;
+
+  transition:
+    color 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* HOVER */
+
+.memory-card.has-hover-image:hover .memory-card-image,
+.memory-card.has-hover-image:focus-visible .memory-card-image,
+.memory-card.has-hover-image:focus-within .memory-card-image {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.memory-card.has-hover-image:hover .memory-card-image img,
+.memory-card.has-hover-image:focus-visible .memory-card-image img,
+.memory-card.has-hover-image:focus-within .memory-card-image img {
+  transform: scale(1);
+  filter: saturate(1.08);
+}
+
+.memory-card.has-hover-image:hover .memory-card-image-overlay,
+.memory-card.has-hover-image:focus-visible .memory-card-image-overlay,
+.memory-card.has-hover-image:focus-within .memory-card-image-overlay {
+  opacity: 1;
+}
+
+.memory-card.has-hover-image:hover,
+.memory-card.has-hover-image:focus-visible,
+.memory-card.has-hover-image:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(40, 20, 30, 0.2);
+}
+
+/* TEXT COLOR ON HOVER */
+
+.memory-card.has-hover-image:hover .card-number,
+.memory-card.has-hover-image:hover .card-category,
+.memory-card.has-hover-image:hover h3,
+.memory-card.has-hover-image:hover p,
+.memory-card.has-hover-image:hover .card-bottom,
+.memory-card.has-hover-image:hover .card-icon,
+.memory-card.has-hover-image:hover .card-arrow,
+.memory-card.has-hover-image:hover .card-social-link,
+.memory-card.has-hover-image:focus-visible .card-number,
+.memory-card.has-hover-image:focus-visible .card-category,
+.memory-card.has-hover-image:focus-visible h3,
+.memory-card.has-hover-image:focus-visible p,
+.memory-card.has-hover-image:focus-visible .card-bottom,
+.memory-card.has-hover-image:focus-visible .card-icon,
+.memory-card.has-hover-image:focus-visible .card-arrow {
+  color: #fff;
+}
+
+/* ICON */
+
+.memory-card.has-hover-image:hover .card-icon {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.memory-card.has-hover-image:hover .card-arrow {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* SOCIAL LINKS */
+
+.memory-card.has-hover-image:hover .card-social-link {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.memory-card.has-hover-image:hover .card-social-link:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* MOBILE */
+
+@media (hover: none) {
+  .memory-card.has-hover-image:active .memory-card-image {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .memory-card.has-hover-image:active .memory-card-image-overlay {
+    opacity: 1;
+  }
+
+  .memory-card.has-hover-image:active .card-number,
+  .memory-card.has-hover-image:active .card-category,
+  .memory-card.has-hover-image:active h3,
+  .memory-card.has-hover-image:active p,
+  .memory-card.has-hover-image:active .card-bottom {
+    color: #fff;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card-image,
+  .memory-card-image img,
+  .memory-card-image-overlay,
+  .memory-card.has-hover-image,
+  .memory-card-content {
+    transition: none;
+  }
+}
