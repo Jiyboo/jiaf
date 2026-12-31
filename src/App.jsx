@@ -6,6 +6,7 @@ import { flushSync } from "react-dom";
 
 import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
+import RelationshipCounter from "./components/RelationshipCounter";
 import UniverseSection from "./components/UniverseSection";
 import MemoriesSection from "./components/MemoriesSection";
 import LoveNoteSection from "./components/LoveNoteSection";
@@ -82,6 +83,9 @@ function App() {
 
       {/* HERO */}
       <HeroSection scrollTo={scrollTo} />
+
+      {/* RELATIONSHIP DURATION */}
+      <RelationshipCounter />
 
       {/* OUR UNIVERSE */}
       <UniverseSection />
