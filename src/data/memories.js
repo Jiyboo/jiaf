@@ -32,18 +32,6 @@ export const memories = [
         description: "Another year of us.",
         link: null,
       },
-      {
-        year: "03",
-        title: "Third Anniversary",
-        description: "Three years of memories.",
-        link: null,
-      },
-      {
-        year: "04",
-        title: "Fourth Anniversary",
-        description: "Our story continues.",
-        link: null,
-      },
     ],
   },
 
