@@ -1,8 +1,7 @@
-
 import {
   Gift,
   Camera,
-  Instagram,
+  BookHeart,
   Mail,
 } from "lucide-react";
 
@@ -38,7 +37,7 @@ export const memories = [
     description:
       "Two different profiles, two individual stories, connected by one beautiful journey.",
     date: "A little glimpse of us",
-    icon: Instagram,
+    icon: BookHeart,
     color: "rose",
     label: "Instagram",
     socialLinks: [
