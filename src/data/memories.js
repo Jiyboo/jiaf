@@ -2,7 +2,7 @@
 import {
   Gift,
   Camera,
-  BookHeart,
+  Instagram,
   Mail,
 } from "lucide-react";
 
@@ -31,30 +31,40 @@ export const memories = [
     color: "cream",
     label: "Interaction",
   },
-{
-  number: "03",
-  category: "NOT AVAILABLE",
-  title: "How It All Began",
-  description:
-    "Some stories are better kept between two hearts, without needing to be told.",
-  date: "A private chapter",
-  icon: BookHeart,
-  link: null,
-  color: "rose",
-  label: "Unavailable",
-  comingSoon: true,
-},
-{
-  number: "04",
-  category: "NOT AVAILABLE",
-  title: "Letters For You",
-  description:
-    "Some feelings don't need letters. They simply live quietly in the heart.",
-  date: "A private collection",
-  icon: Mail,
-  link: null,
-  color: "lavender",
-  label: "Unavailable",
-  comingSoon: true,
-},
+  {
+    number: "03",
+    category: "OUR SOCIALS",
+    title: "Find Us Here",
+    description:
+      "Two different profiles, two individual stories, connected by one beautiful journey.",
+    date: "A little glimpse of us",
+    icon: Instagram,
+    color: "rose",
+    label: "Instagram",
+    socialLinks: [
+      {
+        name: "Afsal",
+        username: "@afsl.co",
+        link: "https://www.instagram.com/afsl.co/",
+      },
+      {
+        name: "Jijie",
+        username: "@07jijie_",
+        link: "https://www.instagram.com/07jijie_/",
+      },
+    ],
+  },
+  {
+    number: "04",
+    category: "NOT AVAILABLE",
+    title: "Letters For You",
+    description:
+      "Some feelings don't need letters. They simply live quietly in the heart.",
+    date: "A private collection",
+    icon: Mail,
+    link: null,
+    color: "lavender",
+    label: "Unavailable",
+    comingSoon: true,
+  },
 ];

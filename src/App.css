@@ -1081,3 +1081,77 @@ button {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   INSTAGRAM SOCIAL MEMORY CARD
+======================================== */
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.card-social-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+
+  color: var(--dark);
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(188, 120, 134, 0.18);
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.card-social-link:hover {
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--rose);
+}
+
+.social-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.social-info strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.social-info small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.social-arrow {
+  margin-left: auto;
+  opacity: 0.65;
+}
+
+[data-theme="dark"] .card-social-link {
+  color: var(--dark);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .card-social-link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--rose);
+}

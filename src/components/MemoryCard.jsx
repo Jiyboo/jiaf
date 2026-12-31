@@ -1,9 +1,19 @@
 
-import { ArrowUpRight, Clock3 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Clock3,
+  Instagram,
+} from "lucide-react";
 
 function MemoryCard({ item }) {
   const Icon = item.icon;
-  const isComingSoon = item.comingSoon || !item.link;
+
+  const hasSocialLinks =
+    Array.isArray(item.socialLinks) &&
+    item.socialLinks.length > 0;
+
+  const isComingSoon =
+    !hasSocialLinks && (item.comingSoon || !item.link);
 
   const cardContent = (
     <>
@@ -39,6 +49,7 @@ function MemoryCard({ item }) {
     </>
   );
 
+  // Coming Soon Card
   if (isComingSoon) {
     return (
       <div
@@ -50,6 +61,43 @@ function MemoryCard({ item }) {
     );
   }
 
+  // Instagram Social Card
+  if (hasSocialLinks) {
+    return (
+      <div
+        className={`memory-card ${item.color} social-card`}
+      >
+        {cardContent}
+
+        <div className="card-social-links">
+          {item.socialLinks.map((social) => (
+            <a
+              key={social.username}
+              href={social.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-social-link"
+              aria-label={`Visit ${social.name}'s Instagram`}
+            >
+              <Instagram size={16} />
+
+              <span className="social-info">
+                <strong>{social.name}</strong>
+                <small>{social.username}</small>
+              </span>
+
+              <ArrowUpRight
+                size={16}
+                className="social-arrow"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // Normal Memory Card
   return (
     <a
       href={item.link}
