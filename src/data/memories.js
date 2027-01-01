@@ -81,7 +81,7 @@ export const memories = [
     category: "NOT AVAILABLE",
     title: "NOT AVAILABLE",
     description:
-      "NOT AVAILABLENOT AVAILABLE",
+      "NOT AVAILABLE",
     date: "coming Soon",
     icon: Mail,
     link: null,
