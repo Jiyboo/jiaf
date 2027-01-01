@@ -1,5 +1,7 @@
 
 function Footer() {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="footer">
       <a className="footer-brand" href="#home">
@@ -9,7 +11,7 @@ function Footer() {
       <p>Two hearts. One little universe.</p>
 
       <div className="footer-bottom">
-        <span>© 2026 JIAF. MADE WITH LOVE.</span>
+        <span>© {currentYear} JIAF. MADE WITH LOVE.</span>
         <span>FOREVER & ALWAYS ♡</span>
       </div>
     </footer>
